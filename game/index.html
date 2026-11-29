@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#161d2b">
+  <title>Crumble Lab · Professor Pip's Physics Sandbox</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./src/main.js"></script>
+</head>
+<body>
+  <main id="mount">
+    <div id="bench">
+      <canvas id="world" width="1280" height="800" tabindex="0" aria-label="Interactive physics workbench"></canvas>
+      <header class="masthead">
+        <div class="brand">
+          <canvas class="brandmark" id="brandmark" width="42" height="42" aria-hidden="true"></canvas>
+          <div><div class="brandtitle">CRUMBLE<span> LAB</span></div><div class="eyebrow">PHYSICS WORKSHOP</div></div>
+        </div>
+        <div class="scene-control">
+          <label for="scene-select">TEST SITE</label>
+          <select id="scene-select" aria-label="Test site"></select>
+        </div>
+        <button class="top-button" data-action="reset" title="Reset scene (R)">↺ <span>Reset</span></button>
+        <button class="top-button" data-action="mute" aria-pressed="false"><span id="sound-icon">◖))</span> <span id="sound">Sound</span></button>
+        <button class="top-button manual" data-action="help">? <span>Manual</span></button>
+      </header>
+
+      <section class="mission" aria-label="Scene objective">
+        <div class="site-code" id="site-code"></div>
+        <h1 id="scene-name"></h1>
+        <p class="objective" id="objective"></p>
+        <div class="progress" id="progress"></div>
+      </section>
+
+      <aside class="instrument" aria-label="Live telemetry">
+        <div class="panel telemetry">
+          <div class="panel-head"><span class="lamp"></span> TEST TELEMETRY <span id="clock">0.00 s</span></div>
+          <div class="readings">
+            <div class="readings-hero"><small id="hero-label">PEAK STRESS</small><strong id="hero-reading">000<span>%</span></strong></div>
+            <div class="paired">
+              <div><small id="second-label">PARTS BROKEN</small><strong id="second-reading">00</strong></div>
+              <div><small id="third-label">COLLAPSE SCORE</small><strong id="third-reading">0000</strong></div>
+            </div>
+          </div>
+          <div class="legend"><span>STRESSVISION</span><canvas id="legend" width="206" height="20" aria-label="Stress colors range from green to red"></canvas></div>
+        </div>
+        <div class="panel performance" id="grade-panel" hidden>
+          <div><small>COLLAPSE GRADE:</small><strong id="grade-title">GRADE</strong></div>
+          <div class="grade-letter" id="grade-letter"></div>
+        </div>
+        <div class="panel advisor" id="advisor">
+          <div class="portrait"><canvas id="pip" width="116" height="108" aria-label="Professor Pip, beaver engineer"></canvas></div>
+          <div class="speech"><small>PROFESSOR PIP</small><p id="pip-line"></p></div>
+        </div>
+        <div class="panel palette" id="palette">
+          <div class="panel-head">MATERIAL STOCK <button id="palette-toggle" data-action="palette" aria-expanded="true" aria-controls="palette-body" title="Toggle material stock">−</button></div>
+          <div id="palette-body">
+            <div id="materials"></div>
+            <div class="material-info" id="material-info"></div>
+          </div>
+        </div>
+      </aside>
+
+      <div class="field-footer">
+        <div id="mode" class="mode"></div>
+        <div class="coordinates" id="coordinates"></div>
+      </div>
+
+      <section class="console" aria-label="Workshop controls">
+        <div class="actions">
+          <button data-action="build" class="action-primary">Build</button>
+          <button data-action="detonate" class="action-blast">Detonate</button>
+          <button data-action="vision" class="toggle" aria-pressed="true">StressVision</button>
+          <button data-action="launch">Launch Car</button>
+          <button data-action="flood">Flood</button>
+          <button data-action="storm">Magnet Storm</button>
+          <button data-action="grid" class="toggle" aria-pressed="false">Grid</button>
+          <button data-action="clear" class="spaced">Clear</button>
+          <button data-action="grade" class="action-grade">Grade My Collapse</button>
+        </div>
+        <div class="rack" id="tools" aria-label="Fourteen tools"></div>
+        <div class="console-footer"><span id="tool-hint" aria-live="polite"></span><span class="key-hint">SPACE <b>Pause</b> · S <b>Slow-Mo</b> · SCROLL <b>Zoom</b></span></div>
+      </section>
+
+      <dialog id="help">
+        <div class="manual-head"><div><div class="eyebrow">PROFESSOR PIP’S FIELD GUIDE</div><h2>Workshop manual</h2></div><button data-action="closeHelp" aria-label="Close manual">×</button></div>
+        <p>Build in pause, then resume to test your structure. StressVision measures load on parts and joints. A red part is close to fracturing.</p>
+        <dl>
+          <dt>Place parts</dt><dd>Use 1, 2 or 3 to select a shape, choose a material, then click or drag. Toggle grid snap below.</dd>
+          <dt>Connect</dt><dd>Use 4–7 and pick two anchors. Shift on the second Weld pick makes a slider. Click empty space for a fixed anchor.</dd>
+          <dt>Blast and lift</dt><dd>9 plants a bomb or lights TNT. E places a magnet. Shift and click to repel steel.</dd>
+          <dt>Drive</dt><dd>Left and Right drive the selected vehicle. Launch Car fires the rocket. 8 mounts a thruster onto a part.</dd>
+          <dt>Survey</dt><dd>Scroll to zoom. Right-drag, middle-drag or Alt-drag to pan. 0 restores the camera.</dd>
+          <dt>Time</dt><dd>Space or P pauses the simulation. S toggles quarter speed. R resets the test site.</dd>
+        </dl>
+        <div class="manual-actions">
+          <button data-action="buggy">Place Moon Buggy</button>
+          <button data-action="wind">Wind Gust</button>
+          <button data-action="zero">Anti-Gravity</button>
+          <button data-action="fireworks">Fireworks</button>
+          <button data-action="snap" class="toggle" aria-pressed="false">Grid Snap</button>
+        </div>
+      </dialog>
+    </div>
+  </main>
+</body>
+</html>
